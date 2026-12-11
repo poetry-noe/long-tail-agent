@@ -1,5 +1,12 @@
 // Config: everything comes from the environment. No secrets are hardcoded.
 // Copy .env.example to .env and fill in your own key.
+// dotenv loads .env when the file exists and silently does nothing when it
+// doesn't — so the same start command works locally (with .env) and on a
+// host like Render (env vars from the dashboard, no .env file). Existing
+// environment variables always win over .env values.
+import dotenv from "dotenv";
+dotenv.config();
+
 export const config = {
   port: Number(process.env.PORT || 3000),
   mockMode: process.env.MOCK_MODE === "true",

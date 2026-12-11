@@ -147,8 +147,14 @@ presented as "riskiest". Do not silently re-weight CoinGecko checks to zero
 ### Scaffold fixes made during the probe (11 Dec)
 
 - `npm start` did not load `.env` (no dotenv dep) — the server failed with
-  "COINGECKO_API_KEY is not set" even with `.env` present. Fixed: start
-  script is now `node --env-file=.env src/index.js` (Node ≥20.6).
+  "COINGECKO_API_KEY is not set" even with `.env` present. Fixed at first
+  with `node --env-file=.env src/index.js` (Node ≥20.6), but that crashes
+  on hosts with no `.env` file (e.g. Render, where vars come from the
+  dashboard). Fixed properly on 11 Dec (deploy prep): added the `dotenv`
+  dependency, `src/config.js` calls `dotenv.config()` (no-op when no
+  `.env` exists, dashboard vars always win), and `npm start` is plain
+  `node src/index.js`. Verified both ways — with `.env` locally and with
+  dashboard-style env vars and no `.env` file (BONK 81/100 LOW, 0 unknown).
 - `src/coingecko.js` now distinguishes egress-block (`__egressBlocked`)
   from tier-block on 401/403, and all fetchers carry the reason through.
 
@@ -724,3 +730,36 @@ points.
 - **Unindexed-token-first video script**: not adopted — the demo leads
   with BONK as specified; an unindexed token with a 429ing public RPC
   risks an INCONCLUSIVE verdict on camera.
+
+## 13. Deploy prep — Render free tier (11 Dec 2026)
+
+- **Host chosen: Render, free web service.** Reasons: a persistent Node
+  process (the app keeps an in-memory 1-hour cohort cache and its cold
+  `/api/report` path takes 30 s+ on first hit — it needs a real server,
+  not a serverless function); free with no credit card; deploys straight
+  from GitHub; 512 MB RAM / 0.1 CPU is enough for this app.
+- **Ruled out:** Vercel Hobby — serverless functions time out at 10 s,
+  below the cold report path, and the cache would not survive between
+  invocations (would also need a `api/index.js` wrapper). Fly.io — new
+  accounts need a payment method. Railway — only a finite trial credit,
+  no permanent free tier.
+- **Caveat:** the free tier sleeps after 15 min without traffic; the
+  first visit after idle takes ~1 min to wake. Acceptable for a demo
+  URL; the README says so.
+- **Deploy blocker found and fixed:** `npm start` used
+  `node --env-file=.env`, which crashes when no `.env` file exists
+  (Render injects env vars instead). Fixed with the `dotenv` dependency
+  + plain `node src/index.js` (see §6 note). Verified in a no-`.env`
+  copy with dashboard-style env vars: health live, BONK report
+  81/100 LOW, 0 unknown — identical to the cold-clone result.
+- **`render.yaml`** (Blueprint) is in the repo root: plan free, build
+  `npm install`, start `npm start`, `COINGECKO_API_KEY_TYPE=pro`
+  prefilled, `COINGECKO_API_KEY` set to `sync: false` so the key is
+  never in the repo and must be entered in the dashboard.
+- **Status: NOT deployed yet.** Every host needs an account created via
+  browser OAuth, which cannot be done from this VM session. Remaining
+  steps (dashboard, ~5 min): sign up at render.com with GitHub
+  (poetry-noe) → New → Blueprint → connect this repo → enter
+  `COINGECKO_API_KEY` (the Analyst key from the CoinGecko email) →
+  Deploy → paste the `*.onrender.com` URL into README.md and verify
+  `/api/health` + a live BONK report on it.

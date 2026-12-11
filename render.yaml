@@ -1,0 +1,17 @@
+# Render Blueprint — one-click deploy for the Long Tail Agent demo.
+# Usage: in the Render dashboard, New → Blueprint, connect this repo.
+# Or click the "Deploy to Render" button in README.md.
+# The API key is NEVER stored here: COINGECKO_API_KEY has sync: false,
+# so Render asks for it in the dashboard at deploy time.
+services:
+  - type: web
+    name: long-tail-agent
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_API_KEY_TYPE
+        value: pro

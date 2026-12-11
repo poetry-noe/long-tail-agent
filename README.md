@@ -9,7 +9,9 @@ Built for the **CoinGecko × Solana Long Tail Hackathon** (AI Agents track) on
 Superteam Earn. Solo entry. AI-assisted building is explicitly allowed by the
 hackathon rules; the entry owner is a human (Noe poetry).
 
-- **Live demo:** TODO — deploy (e.g. Render/Railway/Fly.io) and paste the URL here.
+- **Live demo:** not deployed yet — one-click deploy via Render (free tier):
+  [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/poetry-noe/long-tail-agent)
+  After deploy, set `COINGECKO_API_KEY` in the Render dashboard (the Analyst key from the hackathon form; `COINGECKO_API_KEY_TYPE=pro` is prefilled by `render.yaml`) and paste the `*.onrender.com` URL here. Free tier sleeps after 15 min idle — first visit takes ~1 min to wake. Deploy prep verified 11 Dec 2026 (see `docs/STRATEGY.md` §12).
 - **Demo video (max 3 min):** [docs/long-tail-agent-demo.mp4](docs/long-tail-agent-demo.mp4)
   — 1:35, English narration + live screen recording. BONK **81/100, LOW
   risk, 0 points unknown**; HAWK (rugged) **51/100, HIGH risk, 3 red
