@@ -87,13 +87,23 @@ app.get("/api/backtest", (req, res) => {
   }
 });
 
-try {
-  assertRunnable();
-} catch (err) {
-  console.error(`[long-tail-agent] ${err.message}`);
-  process.exit(1);
-}
+export { app, assertRunnable };
 
-app.listen(config.port, () => {
-  console.log(`[long-tail-agent] listening on http://localhost:${config.port} (mode: ${config.mockMode ? "mock" : "live"})`);
-});
+// Only listen when this file is the entry point (npm start). When imported
+// (e.g. Vercel's api/index.js wrapper), the host serves the app instead,
+// so listening here would crash the function.
+const isMain =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+if (isMain) {
+  try {
+    assertRunnable();
+  } catch (err) {
+    console.error(`[long-tail-agent] ${err.message}`);
+    process.exit(1);
+  }
+
+  app.listen(config.port, () => {
+    console.log(`[long-tail-agent] listening on http://localhost:${config.port} (mode: ${config.mockMode ? "mock" : "live"})`);
+  });
+}

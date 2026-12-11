@@ -763,3 +763,62 @@ points.
   `COINGECKO_API_KEY` (the Analyst key from the CoinGecko email) →
   Deploy → paste the `*.onrender.com` URL into README.md and verify
   `/api/health` + a live BONK report on it.
+
+## 14. Deploy re-evaluation — Render card-gated, Koyeb first (11 Dec 2026)
+
+- **Render is card-gated, despite the free plan.** The Blueprint flow
+  ("Deploy to Render" button / New → Blueprint) opens a "Payment
+  Information Required" dialog before the env-var form appears: "Add
+  credit card to verify your identity" (temporary $1 authorisation,
+  cancelled after verification). Closing the dialog returns to the
+  Blueprints list — there is no way through without a card. The Render
+  account itself exists (signed up via GitHub poetry-noe, email
+  prettyheaven47 verified) but is unused. `render.yaml` stays in the
+  repo; the README now says Render is not recommended.
+- **Vercel Hobby timeout objection is outdated.** §13 ruled Vercel out
+  on a 10 s serverless timeout. With Fluid compute (on by default for
+  new projects since Apr 2025), Hobby functions default to **300 s**
+  (max 300 s) — verified against Vercel's docs, Dec 2026. The cold
+  `/api/report` path measured **~41 s** on the refactored code (BONK
+  81/100 LOW, 0 unknown) — far over the old 10 s limit, comfortably
+  inside 300 s. Caveat that remains: the in-memory 1 h cohort cache
+  does not survive across serverless invocations, so every cold
+  invocation re-fetches the cohort (that is most of the ~41 s).
+- **Vercel adaptation prepared (not yet deployed):** `src/index.js`
+  now exports the Express `app` and only listens when run directly
+  (`npm start` unchanged); `api/index.js` re-exports it with the same
+  fail-fast key check; `vercel.json` rewrites `/api/*` and all other
+  paths to it and sets `maxDuration: 300`. Verified locally: wrapper
+  serves `/api/health` (live) and `/` (200) on a test port; `npm start`
+  still works (BONK 81/100 LOW, 0 unknown, cold). Deploying still
+  needs the Vercel connector connected (currently not connected;
+  connect URL is https://agent.meta.ai/connectors/connect/vercel —
+  a user step) plus the two env vars in the Vercel dashboard.
+- **Koyeb is the primary target now.** Free tier, no credit card
+  (confirmed in Koyeb's docs and several deploy guides): 1 web
+  service, 512 MB RAM, 0.1 vCPU, deploys straight from GitHub,
+  persistent Node process (cohort cache survives between requests).
+  Caveats: free tier may sleep after inactivity (wake ~3–5 s);
+  1 service only on free. No Koyeb CLI/token exists on this VM and
+  account creation needs GitHub OAuth in a browser — the remaining
+  steps cannot run from here.
+- **Hugging Face Spaces (Docker SDK) is the fallback.** Also no card:
+  create a Space, push this repo's files, set `COINGECKO_API_KEY` +
+  `COINGECKO_API_KEY_TYPE=pro` as Space secrets. The `Dockerfile`
+  listens on `$PORT` (HF uses 7860). The Space repo needs a README
+  frontmatter: `sdk: docker`, `app_port: 7860`. Needs an HF account
+  (browser signup) — none exists here.
+- **Prepared in this pass:** `Dockerfile` + `.dockerignore` (no
+  `.env`, no `node_modules`, no `docs/` video in the image),
+  `api/index.js` + `vercel.json`, README deploy section rewritten
+  (Koyeb first, Vercel second, HF third, Render marked card-gated),
+  this section.
+- **Remaining browser steps — Koyeb (~5 min):** 1. https://app.koyeb.com
+  → Sign up with GitHub (poetry-noe). 2. Create App → GitHub →
+  authorise → select `poetry-noe/long-tail-agent`, branch `main`.
+  3. Builder: Dockerfile (or Buildpack), Instance: Free, Port: 3000
+  (or auto-detected 7860 — the app reads `$PORT`). 4. Env vars:
+  `COINGECKO_API_KEY` = the Analyst key from Brian's CoinGecko email,
+  `COINGECKO_API_KEY_TYPE=pro`. 5. Deploy → wait for build → copy the
+  `*.koyeb.app` URL → verify `/api/health` (mode live) and a BONK
+  report on it → paste the URL into README.md.

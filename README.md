@@ -9,9 +9,27 @@ Built for the **CoinGecko × Solana Long Tail Hackathon** (AI Agents track) on
 Superteam Earn. Solo entry. AI-assisted building is explicitly allowed by the
 hackathon rules; the entry owner is a human (Noe poetry).
 
-- **Live demo:** not deployed yet — one-click deploy via Render (free tier):
-  [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/poetry-noe/long-tail-agent)
-  After deploy, set `COINGECKO_API_KEY` in the Render dashboard (the Analyst key from the hackathon form; `COINGECKO_API_KEY_TYPE=pro` is prefilled by `render.yaml`) and paste the `*.onrender.com` URL here. Free tier sleeps after 15 min idle — first visit takes ~1 min to wake. Deploy prep verified 11 Dec 2026 (see `docs/STRATEGY.md` §12).
+- **Live demo:** not deployed yet. Deploy options (all free, no card):
+  - **Koyeb (recommended — persistent server):** sign up at
+    https://app.koyeb.com with GitHub, Create App → GitHub → select
+    `poetry-noe/long-tail-agent`, Builder Dockerfile (uses the `Dockerfile`
+    in the repo root), Instance Free, Port 3000, env vars
+    `COINGECKO_API_KEY` (the Analyst key from the hackathon form) and
+    `COINGECKO_API_KEY_TYPE=pro`. URL will be `*.koyeb.app`. Free tier may
+    sleep after inactivity (wake ~3–5 s).
+  - **Vercel (serverless, needs the Vercel connector):** `api/index.js` +
+    `vercel.json` are ready; set the same two env vars in the dashboard.
+    Hobby functions now run up to 300 s (Fluid compute), so the ~40 s cold
+    report path fits — the old "10 s timeout" objection is outdated.
+  - **Hugging Face Spaces (Docker SDK, fallback):** create a Space, push
+    this repo's files, set the same env vars as Space secrets; the
+    `Dockerfile` listens on `$PORT` (HF uses 7860).
+  - **Render (NOT recommended):** the `render.yaml` Blueprint is kept in
+    the repo, but Render now demands a credit/debit card for identity
+    verification before a Blueprint can even start (temporary $1 auth),
+    so it is card-gated despite the free plan.
+  After deploy, paste the live URL here and verify `/api/health` (mode
+  live) + a BONK report. See `docs/STRATEGY.md` §13–§14.
 - **Demo video (max 3 min):** [docs/long-tail-agent-demo.mp4](docs/long-tail-agent-demo.mp4)
   — 1:35, English narration + live screen recording. BONK **81/100, LOW
   risk, 0 points unknown**; HAWK (rugged) **51/100, HIGH risk, 3 red
@@ -99,8 +117,7 @@ were taken while the server's Solana RPC was unreachable and were replaced
 ## Setup
 
 Prerequisites: **Node.js 20.6+** (tested on Node 24) and npm. No build step,
-no database, no auth. (Node 20.6 is the minimum because `npm start` uses
-`node --env-file`, which does not exist on Node 18.)
+no database, no auth. (Node 20.6 is the minimum per `engines` in package.json.)
 
 ```bash
 git clone https://github.com/poetry-noe/long-tail-agent.git
@@ -296,6 +313,10 @@ long-tail-agent/
 │   ├── score.js      Evidence-linked, peer-relative scoring (raw + renormalised 0-100, risk band / INCONCLUSIVE)
 │   ├── backtest.js   Backtest runner (same scoring logic on historical snapshots)
 │   └── mock.js       Labelled fixture loader (mock mode only)
+├── api/index.js      Vercel serverless entry (re-exports the Express app)
+├── vercel.json       Vercel rewrites + 300 s maxDuration for api/index.js
+├── Dockerfile        Container image (Koyeb / HF Spaces); key via host env vars
+├── render.yaml       Render Blueprint (kept, but Render is card-gated — see above)
 ├── public/           Single-page UI (report, evidence table, backtest, share links)
 ├── data/fixtures/    tokens.json (mock token) + backtest.json (13 verified snapshots)
 ├── docs/             STRATEGY.md (relay critique) + screenshots/
