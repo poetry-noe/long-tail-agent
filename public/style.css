@@ -2,6 +2,7 @@ body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; marg
 header h1 { margin-bottom: 0.2rem; }
 .sub { color: #555; margin-top: 0; }
 .mock-badge { display: inline-block; background: #f59e0b; color: #111; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 4px; }
+[hidden] { display: none !important; } /* .mock-badge's display overrode the hidden attribute, so the MOCK badge showed even in live mode */
 .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
 label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
 input[type=text] { width: 100%; box-sizing: border-box; padding: 0.6rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 4px; }
