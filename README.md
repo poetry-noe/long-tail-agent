@@ -10,12 +10,22 @@ Superteam Earn. Solo entry. AI-assisted building is explicitly allowed by the
 hackathon rules; the entry owner is a human (Noe poetry).
 
 - **Live demo:** TODO — deploy (e.g. Render/Railway/Fly.io) and paste the URL here.
-- **Demo video (max 3 min):** TODO — record and link here.
+- **Demo video (max 3 min):** [docs/long-tail-agent-demo.mp4](docs/long-tail-agent-demo.mp4)
+  — 1:35, English narration + live screen recording. BONK **81/100, LOW
+  risk, 0 points unknown**; HAWK (rugged) **51/100, HIGH risk, 3 red
+  flags**; backtest 12/13 (92%). Recorded 11 Dec 2026 from the live
+  server; build script `docs/demo/build-final.py`, narration
+  `docs/demo-script.txt`.
 - **Superteam Earn profile:** https://superteam.fun/earn/t/poetrynoe
 - **Live-test status (11 Dec 2026):** egress unblocked and the Analyst
   key verified live (`/ping` → HTTP 200). Full live report on BONK:
-  **79/100, band MEDIUM, 0 points unknown** (see `docs/STRATEGY.md` §8
-  and §11 — 77/100 before the scoring-v2 fixes).
+  **81/100, band LOW, 0 points unknown** (see `docs/STRATEGY.md` §8
+  and §11 — 77/100 before the scoring-v2 fixes; 79/100 right after v2).
+  **Live scores wobble a few points between runs** (BONK measured
+  77 → 79 → 81 across runs on 11 Dec): the peer medians come from a live
+  sample, so a borderline token can flip bands — the report always shows
+  the medians and sample size behind the score, and the demo video shows
+  the run it narrates.
   Two client bugs found by the probe are fixed: the holders endpoint is
   `/top_holders` (not `/holders`, which 404s for every token) and the
   token fetch now uses `?include=top_pools` so the pool check has data.
@@ -47,7 +57,10 @@ hackathon rules; the entry owner is a human (Noe poetry).
    against the actual outcome (survived / rugged / dead) — the falsifiable
    track record. Measured accuracy **92% (12/13)** after the scoring-v2
    fixes (was 62% under v1); the one miss (RAY, flagged HIGH on
-   concentration) is shown, not hidden — see "Backtest" below.
+   concentration) is shown, not hidden — see "Backtest" below. **In-sample
+   caveat:** the v2 rules were fitted on these same 13 rows; there is no
+   holdout set yet, so 92% is an upper bound, not a forecast — the table
+   says so in its own summary line.
 5. Every report has a **shareable link** (`?mint=...`), no login.
 
 Unindexed tokens — the normal Long Tail case, most mints have no CoinGecko
@@ -56,12 +69,30 @@ data and says so explicitly.
 
 ## Screenshots
 
-TODO — capture 2–4 shots in `docs/screenshots/` and embed them here:
+Live-mode screenshots, captured 11 Dec 2026 from the running server
+(`http://localhost:3000`, mode live, CoinGecko Pro key). No MOCK badge in
+any shot.
 
-1. Full verdict for a real token (score, band, red flags).
-2. Evidence table (check / source / timestamp).
-3. Backtest table.
-4. (Optional) Graceful unindexed-token result.
+1. BONK live verdict — 81/100, LOW risk, no red flags; evidence table
+   with live CoinGecko sources + timestamps.
+
+   ![BONK live report](docs/screenshots/01-report-bonk-live.png)
+
+2. Backtest table — 13 verified rows, accuracy 12/13 (92%); RAY is the
+   single miss, shown not hidden. Columns added 11 Dec: Timely? (was the
+   warning timely, not just eventually right) and Sources (per-row links).
+
+   ![Backtest table](docs/screenshots/02-backtest.png)
+
+3. HAWK (rugged) live verdict for contrast — 51/100, HIGH risk, 3 red
+   flags, dead-volume band floor applied.
+
+   ![HAWK live report](docs/screenshots/03-report-hawk-live.png)
+
+Capture script: `docs/demo/shots.py` (re-captures all three from the live
+server). The previous shots (BONK 54/77, HAWK 23/33, 30 points unknown)
+were taken while the server's Solana RPC was unreachable and were replaced
+11 Dec — see `docs/screenshots/README.md`.
 
 ## Setup
 
@@ -136,7 +167,6 @@ is computed from these numbers.
 | `GET /coins/markets?category=solana-ecosystem` | Live cohort medians: median 24h volume across the top 2,500 Solana-ecosystem tokens (all pages, 250/page). |
 | `GET /onchain/networks/solana/tokens/multi/{addresses}` | Live cohort medians: median liquidity over a 30-mint spread sample of the cohort, in one call. |
 | `GET /coins/list?include_platform=true` | Mint addresses for the cohort sample (id → Solana mint), cached 24h. |
-| `GET /coins/categories` | Category-level aggregates only (market_cap, volume_24h per category) — NOT per-token data, so it cannot produce medians. Used for cohort validation only. |
 
 Scoring is **peer-relative**: liquidity is scored by log-ratio to the live
 cohort median (top 2,500 Solana-ecosystem tokens), not by arbitrary cut-offs.
@@ -159,6 +189,24 @@ metadata update — definitionally team/operator wallets); opaque labels
 15 → 10 points plus a new 5-point dead-volume check, so the total stays
 100.
 
+### Scoring weights — why each check is worth what it is
+
+| Check | Weight | Why (one line) |
+|---|---|---|
+| Liquidity depth vs peers | 20 | The best proxy for "can I exit": no depth traps every buyer. |
+| 24h volume / liquidity (turnover) | 10 | Shows whether the pool is actually traded or just parked. |
+| 30-day trading activity (dead volume) | 5 | Catches pools that went quiet after launch — the dead-token tell. |
+| Top-10 holder concentration | 20 | The direct dump-risk number: insiders holding most of the supply is how rugs cash out. |
+| Mint & freeze authority renounced | 15 | Live mint authority = supply can be inflated; live freeze authority = balances can be frozen. |
+| Token-2022 risky extensions | 10 | Transfer-fee / permanent-delegate extensions let an issuer tax, seize or gate transfers. |
+| Metadata update authority | 5 | A live update authority lets the team swap name/symbol/image after launch (impostor swap). |
+| FDV vs market cap | 10 | FDV far above market cap means locked supply waiting to dilute holders. |
+| Pool health (buys/sells, pool data) | 5 | Confirms the market is two-sided, not a one-way exit. |
+
+Weights were set once from first principles (exit risk > cosmetic checks)
+and have **not** been tuned to fit the backtest — see `docs/STRATEGY.md`
+§12 for the pre-final critique that explicitly froze them.
+
 > Key-tier check (11 Dec 2026 — VERIFIED, see `docs/STRATEGY.md` §8):
 > egress unblocked after approval; `/ping` returns HTTP 200, so the
 > Analyst key is authenticated. Every core endpoint returns HTTP 200 on
@@ -166,10 +214,12 @@ metadata update — definitionally team/operator wallets); opaque labels
 > and fixed by the probe: the holders endpoint is `/top_holders`, not
 > `/holders` (404s for every token), and the token fetch needs
 > `?include=top_pools` for the pool check to have data. Live BONK report
-> after the fixes: 77/100, band MEDIUM, 0 points unknown. If an endpoint
-> is ever gated, the affected check stays "unknown" — and the score
-> handles it honestly: raw + renormalised scores side by side, band
-> INCONCLUSIVE when >= 50% of points are unknown (implemented 11 Dec,
+> after the fixes: 81/100, band LOW, 0 points unknown (77/100 at first
+> probe, 79/100 right after scoring v2 — the ±3pt run-to-run wobble is
+> the live cohort sample, see the header note). If an endpoint is ever
+> gated, the affected check stays "unknown" — and the score handles it
+> honestly: raw + renormalised scores side by side, band INCONCLUSIVE
+> when >= 50% of points are unknown (implemented 11 Dec,
 > see STRATEGY.md §7).
 
 ## How Solana is used
@@ -194,7 +244,11 @@ CoinGecko holders endpoint when the key tier permits it).
 5 rugged/dead) with the same `scoreToken()` logic and compares each score's
 warning against the actual outcome. Accuracy counts **verified rows only**.
 
-**Measured 11 Dec 2026 (scoring v2): accuracy 92% (12/13).** Survivors
+**Measured 11 Dec 2026 (scoring v2): accuracy 92% (12/13) — in-sample.**
+The v2 rules were fitted on these same 13 rows, so there is no holdout
+set yet and 92% is an upper bound, not a forecast. The honest next step
+(frozen rules + 8–12 new rows scored once, reported no matter what) is
+recorded in `docs/STRATEGY.md` §12. Survivors
 7/8 correct (BONK 82 LOW, JUP 78 MEDIUM, WIF 84 LOW, ORCA 69 MEDIUM,
 PYTH 82 LOW, KMNO 73 MEDIUM, DRIFT 73 MEDIUM); rugs/dead 5/5 warned —
 LIBRA 37→HIGH and MELANIA 30→HIGH (concentration floor ≥ 0.70), HAWK
@@ -234,7 +288,7 @@ long-tail-agent/
 ├── src/
 │   ├── index.js      Express server + routes (/api/report, /api/backtest, /api/health)
 │   ├── config.js     Env config + fail-fast when neither key nor mock mode is set
-│   ├── coingecko.js  CoinGecko client (onchain token/pools/holders/OHLCV/contract/categories)
+│   ├── coingecko.js  CoinGecko client (onchain token/pools/holders/OHLCV/contract)
 │   ├── cohort.js     Live cohort medians (top 2,500 Solana-ecosystem tokens, 1h cache, per-field fallback)
 │   ├── solana.js     On-chain checks (authorities, Token-2022, metadata, holders)
 │   ├── score.js      Evidence-linked, peer-relative scoring (raw + renormalised 0-100, risk band / INCONCLUSIVE)

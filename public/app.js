@@ -15,16 +15,24 @@ async function loadBacktest() {
   const tbody = document.getElementById("backtest");
   try {
     const d = await fetch("/api/backtest").then((r) => r.json());
+    const labelFor = (u) => {
+      try {
+        const h = new URL(u).hostname.replace(/^www\./, "");
+        return { "coingecko.com": "CoinGecko", "solscan.io": "Solscan", "blog.bubblemaps.io": "Bubblemaps", "chainlabs.ai": "Chainlabs", "memecoin.wiki": "memecoin.wiki", "coincodex.com": "CoinCodex", "decrypt.co": "Decrypt", "cointelegraph.com": "Cointelegraph" }[h] ?? h;
+      } catch { return "source"; }
+    };
     tbody.innerHTML = d.rows.map((r) => `<tr>
       <td>${r.name} (${r.symbol})${r.verified ? "" : " <em>unverified</em>"}</td>
       <td>${r.snapshotDate}</td><td>${r.score}${r.renormalizedScore !== null && r.renormalizedScore !== r.score ? ` (renorm ${r.renormalizedScore})` : ""}</td><td><span class="band band-${r.band.toLowerCase()}">${r.band}</span>${r.caps && r.caps.length ? `<br><small>floor: ${r.caps.map((c) => c.cap).join(", ")}</small>` : ""}</td>
       <td>${r.outcome} (${r.outcomeDate})</td>
+      <td>${r.timelyWarning ?? "n/a"}</td>
+      <td>${(r.sources ?? []).map((u) => `<a href="${u}" target="_blank" rel="noopener">${labelFor(u)}</a>`).join(" · ")}</td>
       <td>${r.correct ? "✓ correct" : "✗ missed"}</td></tr>`).join("");
     document.getElementById("backtestSummary").textContent =
       d.summary.verified ? `Accuracy on verified rows: ${d.summary.correct}/${d.summary.verified} (${d.summary.accuracy}%). ${d.summary.note}`
       : d.summary.note;
   } catch {
-    tbody.innerHTML = "<tr><td colspan=6>Backtest failed to load.</td></tr>";
+    tbody.innerHTML = "<tr><td colspan=8>Backtest failed to load.</td></tr>";
   }
 }
 

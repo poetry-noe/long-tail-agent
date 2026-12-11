@@ -14,6 +14,7 @@ import nodriver as nd
 CHROME = "/home/hatch/workspace/nodriver/chrome/chrome"
 OUT = "/tmp/lta-video"
 MINT = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+HAWK = "4GFe6MBDorSy5bLbiUMrgETr6pZcjyfxMDm5ehSgpump"
 
 
 def start_rec(name):
@@ -34,6 +35,17 @@ def stop_rec(p):
         p.wait(timeout=10)
     except subprocess.TimeoutExpired:
         p.kill()
+
+
+async def stop_browser(browser):
+    # nodriver's Browser.stop() is sync in this version (returns None);
+    # awaiting it raises TypeError. Handle both shapes.
+    try:
+        r = browser.stop()
+        if asyncio.iscoroutine(r):
+            await r
+    except Exception:
+        pass
 
 
 async def js(tab, expr):
@@ -83,7 +95,7 @@ async def main():
         await tab.sleep(2.0)
     if not loaded:
         print("ERROR: report did not load in time")
-        await browser.stop()
+        await stop_browser(browser)
         return
     score = await js(tab, "document.getElementById('score').textContent")
     renorm = await js(tab, "document.getElementById('renormScore').textContent")
@@ -126,8 +138,39 @@ async def main():
     await tab.sleep(6.0)
     stop_rec(rec)
 
+    # --- Clip 5: HAWK (red-flag example, live) -------------------------
+    await tab.get(f"http://localhost:3000/?mint={HAWK}")
+    await tab.sleep(2.0)
+    deadline = time.time() + 150
+    while time.time() < deadline:
+        name = await js(tab, "document.getElementById('tokenName').textContent")
+        if name and "Hawk" in name:
+            break
+        await tab.sleep(2.0)
+    else:
+        print("ERROR: HAWK report did not load in time")
+        await stop_browser(browser)
+        return
+    hscore = await js(tab, "document.getElementById('score').textContent")
+    hrenorm = await js(tab, "document.getElementById('renormScore').textContent")
+    hband = await js(tab, "document.getElementById('band').textContent")
+    hnote = await js(tab, "document.getElementById('inconclusiveNote').textContent")
+    print(f"HAWK VERDICT score={hscore} renorm={hrenorm} band={hband}")
+    print(f"HAWK NOTE: {hnote}")
+    await js(tab, "window.scrollTo(0, 0)")
+    await tab.sleep(0.5)
+    rec = start_rec("clip5_hawk")
+    await tab.sleep(2.0)
+    report_top = await js(tab, "document.getElementById('report').offsetTop")
+    await scroll_to(tab, report_top + 120, steps=10, pause=0.3)
+    await tab.sleep(3.0)
+    # scroll down to the red-flags list so all three show
+    await scroll_to(tab, report_top + 420, steps=8, pause=0.3)
+    await tab.sleep(5.0)
+    stop_rec(rec)
+
     await tab.save_screenshot(f"{OUT}/final.png")
-    await browser.stop()
+    await stop_browser(browser)
     print("DONE")
 
 

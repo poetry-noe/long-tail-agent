@@ -13,13 +13,19 @@
 //                          peer bar meaningless, so the cohort is the top
 //                          2,500 — flagged as `capped: true` in the result.
 //   medianLiquidityUsd  — median of total_reserve_in_usd over a
-//                          deterministic spread sample (up to 30 mints,
+//                          deterministic spread sample (up to 60 mints,
 //                          every k-th coin by market-cap rank, so the
 //                          sample spans whales down to micro-caps) fetched
 //                          in ONE call via /onchain/.../tokens/multi.
 //                          Mint addresses come from /coins/list.
-//   medianTop10Share    — median top-10 holder share over the first 10
+//   medianTop10Share    — median top-10 holder share over the first 20
 //                          mints of the same sample, via /top_holders.
+//                          (Sample sizes raised 30→60 / 10→20 on 11 Dec
+//                          2026 after the relay pre-final critique: the
+//                          n≈28/n=10 samples jittered the medians enough
+//                          to move BONK 77→79→81 across runs. Larger
+//                          samples narrow, but do not eliminate, the
+//                          jitter — see docs/STRATEGY.md §12.)
 //
 // Why this cohort: peer-relative scoring should compare a token against
 // other Solana tokens, not against fixed thresholds — and the median is
@@ -54,8 +60,8 @@ export const FALLBACK_COHORT = {
 
 const MEDIAN_TTL_MS = 60 * 60 * 1000; // 1 hour
 const LIST_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-const SAMPLE_SIZE = 30; // mints sampled for the liquidity median
-const TOP_HOLDERS_SAMPLE = 10; // mints sampled for the top-10 median
+const SAMPLE_SIZE = 60; // mints sampled for the liquidity median
+const TOP_HOLDERS_SAMPLE = 20; // mints sampled for the top-10 median
 const MAX_MARKET_PAGES = 10; // 250/page -> up to 2,500 coins
 const MIN_LIQUIDITY_SAMPLE = 5; // need at least this many reserves
 const MIN_TOP10_SAMPLE = 3; // need at least this many holder shares

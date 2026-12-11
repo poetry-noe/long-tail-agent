@@ -55,6 +55,13 @@ export function runBacktest(backtestDoc) {
       outcome: e.outcome,
       outcomeDate: e.outcomeDate,
       outcomeSource: e.outcomeSource,
+      // "timely" = the snapshot is from the launch window, so a warning
+      // then would have been in time; "no" = post-dump / current-state
+      // snapshot (recognition, not a timely warning); "n/a" = survivor.
+      timelyWarning: e.timelyWarning ?? "n/a",
+      // Per-row verification links (CoinGecko coin page + Solscan token
+      // page, plus the post-mortem/history URL cited in outcomeSource).
+      sources: e.sources ?? [],
       verified: e.verified === true,
       score: result.score,
       renormalizedScore: result.renormalizedScore,
@@ -74,7 +81,7 @@ export function runBacktest(backtestDoc) {
       verified: verifiedRows.length,
       correct,
       accuracy: verifiedRows.length ? Math.round((correct / verifiedRows.length) * 100) : null,
-      note: "Accuracy counts verified rows only. Unverified rows are shown for structure, not as evidence.",
+      note: "Accuracy counts verified rows only. Unverified rows are shown for structure, not as evidence. In-sample: the scoring-v2 rules were fitted on these same rows; no holdout set yet.",
     },
   };
 }

@@ -270,9 +270,15 @@ export function scoreToken(evidence, cohort) {
     const total = buys + sells;
     const buyShare = total > 0 ? buys / total : NaN;
     const pts = Number.isFinite(buyShare) ? (buyShare >= 0.45 ? 5 : buyShare >= 0.35 ? 3 : 0) : 0;
+    // CoinGecko's included pool objects carry no dex name (null) — never
+    // render a bare "?" (relay pre-final critique: it reads as a bug).
+    // Show the pool address and say the DEX is not reported instead.
+    const poolLabel = topPool.dex
+      ? `Top pool: ${topPool.dex} — ${topPool.address ?? ""}`
+      : `Top pool: ${topPool.address ?? ""} (DEX not reported by CoinGecko for this pool)`;
     checks.push(check("pool", "Top pool buy/sell balance (24h)", pts >= 5 ? "pass" : pts >= 3 ? "warn" : "fail",
       pts, 5, `${buys} buys / ${sells} sells`, token.source, token.fetchedAt,
-      `Top pool: ${topPool.dex ?? "?"} — ${topPool.address ?? ""}. One-sided selling can precede a dump.`));
+      `${poolLabel}. One-sided selling can precede a dump.`));
   } else {
     checks.push(check("pool", "Top pool buy/sell balance (24h)", "unknown", 0, 5, "unavailable", token?.source ?? "coingecko", token?.fetchedAt, "Needs indexed pool data."));
   }

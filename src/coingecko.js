@@ -136,24 +136,6 @@ export async function fetchTopHolders(mint) {
   return { available: true, holders: rows, source: d.__endpoint, fetchedAt: d.__fetchedAt };
 }
 
-/** Pool detail (buys/sells, reserve). */
-export async function fetchPool(poolAddress) {
-  const d = await get(`/onchain/networks/solana/pools/${poolAddress}`);
-  if (d.__notFound) return { available: false, reason: "pool not indexed" };
-  if (d.__egressBlocked) return { available: false, reason: `egress proxy denied CoinGecko API (Sentinel policy_denied, HTTP ${d.__status}); NOT a key-tier block` };
-  if (d.__tierBlocked) return { available: false, reason: `pool endpoint not permitted on this key tier (HTTP ${d.__status})` };
-  const a = d.data?.attributes ?? {};
-  return {
-    available: true,
-    reserveUsd: Number(a.reserve_in_usd ?? NaN),
-    volume24hUsd: Number(a.volume_usd?.h24 ?? NaN),
-    txns24h: a.transactions?.h24 ?? {},
-    priceChange24hPct: Number(a.price_change_percentage?.h24 ?? NaN),
-    source: d.__endpoint,
-    fetchedAt: d.__fetchedAt,
-  };
-}
-
 /** Daily OHLCV for realised volatility / drawdown. */
 export async function fetchPoolOhlcv(poolAddress, timeframe = "day", limit = 30) {
   const d = await get(
@@ -192,19 +174,6 @@ export async function fetchCoinByContract(mint) {
     source: d.__endpoint,
     fetchedAt: d.__fetchedAt,
   };
-}
-
-/** Category medians for peer-relative scoring (cached by get()).
- * NOTE: /coins/categories returns CATEGORY-LEVEL aggregates only
- * (market_cap, volume_24h per category) — no per-token data, so it
- * cannot produce medians. The live medians live in src/cohort.js and
- * come from /coins/markets (per-token volume) + the onchain API
- * (per-token liquidity / top holders over a sample). */
-export async function fetchCategories() {
-  const d = await get("/coins/categories?order=market_cap_desc");
-  if (d.__egressBlocked) return { available: false, reason: `egress proxy denied CoinGecko API (Sentinel policy_denied, HTTP ${d.__status}); NOT a key-tier block` };
-  if (d.__tierBlocked || !Array.isArray(d)) return { available: false, reason: "categories endpoint not permitted on this key tier" };
-  return { available: true, categories: d, source: d.__endpoint, fetchedAt: d.__fetchedAt };
 }
 
 /** All coins in a category, paginated (250/page). Returns

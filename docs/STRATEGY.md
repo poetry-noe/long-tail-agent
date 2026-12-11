@@ -366,7 +366,7 @@ changed to flatter the number — see recommendations below.**
 | KMNO | 2026-11-01 | survived | 73 | 73 | MEDIUM | ✓ |
 | DRIFT | 2026-11-01 | survived | 73 | 73 | MEDIUM | ✓ |
 | LIBRA | 2025-02-15 | rugged | 37 | 62 | MEDIUM | ✗ |
-| HAWK | 2025-12-05 | rugged | 37 | 62 | MEDIUM | ✗ |
+| HAWK | 2024-12-05 | rugged | 37 | 62 | MEDIUM | ✗ |
 | MELANIA | 2025-01-21 | rugged | 30 | 50 | MEDIUM | ✗ |
 | BODEN | 2026-12-11 | dead | 61 | 61 | MEDIUM | ✗ |
 | ANALOS | 2026-12-11 | dead | 59 | 59 | MEDIUM | ✗ |
@@ -598,7 +598,9 @@ in the table and in the README.
 - **BONK** (`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`): **79/100
   MEDIUM, 0 unknown** (was 77). Turnover 10/15 → 7/10 (31.2% live
   turnover), dead-volume 5/5 (30d 6.86x), holders 7/20 (40.4%). Band
-  unchanged.
+  unchanged. Later the same day a fresh live run measured **81/100 LOW,
+  0 unknown** (see §12) — the ±3pt run-to-run wobble from the live
+  cohort sample; the demo video narrates the 81 run.
 - **CatFu** (`FP7NvFXQXoZL1nQC5QZtE1bzwgALdxj1TeA9J25epump`):
   **71/100 (renorm 75) MEDIUM, 5 unknown (metadata)** (was 53/100,
   renorm 56). The jump is the LP exclusion working as designed: its #1
@@ -641,3 +643,84 @@ Lesson: never trust a 100% backtest without reading the per-check table
   CLI; `scripts/test-cohort-live.mjs` unchanged.
 - This file (§1, §10 status, this section) and `README.md` (scoring,
   backtest, live-test status).
+
+## 12. Pre-final relay critique — applied vs deferred (11 Dec 2026)
+
+Source: `docs/relay-prefinal-critique.md` (100milionseek /
+deepseek-v4.1-flash-free, prompted with
+`docs/relay-prefinal-critique-prompt.md`; the reply was cut off at the
+4000-token cap, so its §6 on scoring design is only partially answered)
+plus the independent critique in
+`~/workspace/superteam/prefinal-critique-report.md` (agrees on the main
+points). Both were obtained under the big-project protocol: an outside
+model's blunt read BEFORE the entry is finished, then apply the good
+points.
+
+### Applied
+
+1. **Backtest labelled in-sample everywhere it is quoted** — README
+   header, "What it does", Backtest section, `src/backtest.js` summary
+   note, and the backtest table's own summary line now read "In-sample:
+   the scoring-v2 rules were fitted on these same rows; no holdout set
+   yet." 92% is an upper bound, not a forecast.
+2. **"Top pool:?" removed** — the pool check now renders the pool
+   address + "(DEX not reported by CoinGecko for this pool)" instead of
+   a bare question mark that read as a bug.
+3. **Timely-warning + per-row sources on the backtest** —
+   `data/fixtures/backtest.json` rows now carry `timelyWarning`
+   (LIBRA yes, HAWK no, MELANIA yes, BODEN no, ANALOS no; survivors
+   n/a) and `sources` (CoinGecko coin page + Solscan token page + the
+   post-mortem cited in `outcomeSource`); the UI table shows Timely?
+   and Sources columns. Honest framing adopted: we detect dead tokens
+   reliably; we have one timely rug call (LIBRA/MELANIA) — HAWK,
+   BODEN and ANALOS are current-state detections, not timely warnings.
+4. **HAWK snapshot date fixed** — 2025-12-05 → 2024-12-05 (§10 table +
+   fixture; the rug was 2024-12-04).
+5. **Dead code deleted** — `fetchPool` and `fetchCategories` removed
+   from `src/coingecko.js` (no remaining references except the used
+   `fetchPoolOhlcv`); the `/coins/categories` row removed from the
+   README endpoint table.
+6. **Cohort sample enlarged (cheap determinism)** — `src/cohort.js`
+   SAMPLE_SIZE 30 → 60, TOP_HOLDERS_SAMPLE 10 → 20. Narrows the
+   jitter, does not eliminate it.
+7. **Weight justifications** — one line per weight in the README
+   ("Scoring weights" table).
+8. **Final video re-recorded from a fixed server** — the previous cut
+   showed BONK 54/77 with 30 points unknown (a stale egress proxy
+   credential in that session's server) and narrated liquidity as
+   "1.3 billion". Re-recorded 11 Dec: BONK 81/100 LOW, 0 unknown;
+   HAWK 51/100 HIGH, 0 unknown; narration corrected to "1.3 million".
+   `docs/long-tail-agent-demo.mp4` (1:35) + `docs/demo-script.txt` +
+   build script `docs/demo/build-final.py`. Screenshots re-captured
+   from the same live server (`docs/demo/shots.py`).
+
+### Deliberately NOT changed (frozen by both critiques)
+
+- Weights, the 70%/85% concentration floors, the 1.0x/2.0x dead-volume
+  thresholds, the LP/authority exclusion logic, the 502-no-fixtures
+  behaviour, the INCONCLUSIVE rule, the evidence-table schema. No LLM
+  wrapper bolted on: the product is a deterministic rules engine,
+  framed as such ("deterministic, evidence-grounded agent") — the
+  "AI Agents" track fit is a framing risk, not a reason to fake an LLM.
+
+### Deferred (recorded, not done — needs time / an account / a decision)
+
+- **Deploy live** (relay priority #1): needs a deploy account + the
+  Analyst key in deploy env. The README still carries a live-demo TODO.
+- **Holdout rows**: freeze v2 rules, add 8–12 NEW backtest rows scored
+  once and reported no matter what (e.g. POPCAT/BOME/WEN survivors +
+  one recent known rug); do not retune thresholds to fit them.
+- **Sensitivity table**: move the concentration floor 70→75→80 and
+  dead-volume 1.0→1.5→2.0, report how many of the 13 rows flip band.
+- **Full determinism**: pin cohort medians to a committed JSON artifact
+  refreshed hourly by a GitHub Action via a `/refresh-cohort` endpoint
+  with a shared secret; raise n ≥ 200 for the liquidity median; add a
+  determinism test (score the same mint 5× in CI, assert identical
+  output). The live BONK wobble (77 → 79 → 81 across runs on 11 Dec)
+  is documented in the README as a known limitation meanwhile.
+- **Helius/Triton free RPC**: point `SOLANA_RPC_URL` at a free-tier
+  dedicated RPC to fix the `getTokenLargestAccounts` 429 fallback;
+  needs a free API-key signup.
+- **Unindexed-token-first video script**: not adopted — the demo leads
+  with BONK as specified; an unindexed token with a 429ing public RPC
+  risks an INCONCLUSIVE verdict on camera.

@@ -1,5 +1,5 @@
 {
-  "_note": "VERIFIED BACKTEST — 13 rows, all verified:true. Filled 11 Dec 2026 from CoinGecko history + onchain APIs, Solana RPC, and public post-mortems (Bubblemaps, Chainlabs, Decrypt, Cointelegraph, memecoin.wiki, CoinCodex). Snapshot rules: survivors use a 2026-11-01 dated snapshot (mcap/volume from CoinGecko history; liquidity, top-10 share + labelled holder breakdown, top-pool txns and 30-day top-pool volume are current-state 11 Dec 2026, disclosed per row — no public API exposes historical pool/holder data). LIBRA/HAWK/MELANIA use dated launch/peak snapshots (first verifiable dated point; HAWK note: daily 00:00 UTC snapshots miss the 30-minute peak); their top10Share is the Bubblemaps cluster share used as a top-10 proxy, with NO current-state breakdown — mixing timeframes would break the launch-time test. BODEN/ANALOS use a current-state 11 Dec 2026 snapshot (late snapshot — profile recognition, not timely warning). JENNER was dropped: mint not resolvable (CoinGecko search returns nothing; Dexscreener search proved unreliable for mint resolution). Cohort medians are the LIVE 11 Dec 2026 values (STRATEGY.md §9), not the old hardcoded fixture values. Scoring v2 (STRATEGY.md §11): turnover split 15 -> 10 + dead-volume 5; LP/authority exclusions in the holders check; band floors (top-10 >= 0.70 -> HIGH, >= 0.85 -> EXTREME; dead volume -> HIGH).",
+  "_note": "VERIFIED BACKTEST — 13 rows, all verified:true. Filled 11 Dec 2026 from CoinGecko history + onchain APIs, Solana RPC, and public post-mortems (Bubblemaps, Chainlabs, Decrypt, Cointelegraph, memecoin.wiki, CoinCodex). Snapshot rules: survivors use a 2026-11-01 dated snapshot (mcap/volume from CoinGecko history; liquidity/top-10/pool fields current-state 11 Dec, disclosed per row). Rug rows use dated launch snapshots; BODEN/ANALOS are current-state 11 Dec 2026 snapshots of already-dead tokens. timelyWarning: 'yes' = snapshot is from the launch window, so a warning then would have been timely; 'no' = snapshot is post-dump/current-state (recognition, not a timely warning); 'n/a' = survivor, no warning needed. sources: per-row verification links (CoinGecko coin page + Solscan token page, plus the post-mortem/history URL cited in outcomeSource). HAWK snapshotDate corrected 2025-12-05 -> 2024-12-05 on 11 Dec 2026 (rug was 2024-12-04; the row is the first post-dump point). IN-SAMPLE: the scoring-v2 rules (band floors, LP/authority exclusions, dead-volume thresholds) were fitted on these same 13 rows — accuracy 92% is in-sample, no holdout set yet. See docs/STRATEGY.md §10-§12.",
   "cohort": {
     "medianLiquiditySource": "live",
     "medianLiquidityUsd": 28100,
@@ -104,7 +104,12 @@
         ],
         "volume30dUsd": 8943248.42,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/bonk",
+        "https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+      ]
     },
     {
       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
@@ -200,7 +205,12 @@
         ],
         "volume30dUsd": 44833246.05,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/jupiter-exchange-solana",
+        "https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      ]
     },
     {
       "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
@@ -296,7 +306,12 @@
         ],
         "volume30dUsd": 8891141.62,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/dogwifcoin",
+        "https://solscan.io/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+      ]
     },
     {
       "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
@@ -392,7 +407,12 @@
         ],
         "volume30dUsd": 22261301.91,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/raydium",
+        "https://solscan.io/token/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      ]
     },
     {
       "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
@@ -488,7 +508,12 @@
         ],
         "volume30dUsd": 17250569.21,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/orca",
+        "https://solscan.io/token/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"
+      ]
     },
     {
       "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
@@ -584,7 +609,12 @@
         ],
         "volume30dUsd": 6176100.14,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/pyth-network",
+        "https://solscan.io/token/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
+      ]
     },
     {
       "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
@@ -680,7 +710,12 @@
         ],
         "volume30dUsd": 78463183.56,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/kamino",
+        "https://solscan.io/token/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS"
+      ]
     },
     {
       "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
@@ -776,7 +811,12 @@
         ],
         "volume30dUsd": 266136.96,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "n/a",
+      "sources": [
+        "https://www.coingecko.com/en/coins/drift-protocol",
+        "https://solscan.io/token/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"
+      ]
     },
     {
       "mint": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
@@ -800,7 +840,14 @@
         "freezeAuthority": null,
         "metadataUpdateAuthority": "DefcyKc4yAjRsCLZjdxWuSUzVohXtLna9g22y3pBCm2z",
         "pools": []
-      }
+      },
+      "timelyWarning": "yes",
+      "sources": [
+        "https://www.coingecko.com/en/coins/libra-5",
+        "https://solscan.io/token/Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+        "https://blog.bubblemaps.io/the-libra-playbook-how-one-cluster-drained-87-million-in-a-single-hour/",
+        "https://chainlabs.ai/insights/libra-re-verified"
+      ]
     },
     {
       "mint": "4GFe6MBDorSy5bLbiUMrgETr6pZcjyfxMDm5ehSgpump",
@@ -811,7 +858,7 @@
       "outcomeDate": "2024-12-04",
       "outcomeSource": "Bubblemaps: 96% of supply in one cluster at launch; deployer minted 100%, 3% to Meteora LP, 97% routed via 10 wallets to 285 presale investors; peak ~$490M mcap, crashed 90-93% in ~30 min (https://blog.bubblemaps.io/hawk-anatomy-of-a-celebrity-rug/); Decrypt (https://decrypt.co/295179/hawk-tuah-girls-meme-coin-faces-allegations-of-rug-pull-project-leads-deny-wrongdoing); class-action filed 19 Dec 2024 (EDNY)",
       "snapshot": {
-        "snapshotDate": "2025-12-05",
+        "snapshotDate": "2024-12-05",
         "source": "Price/mcap/volume: CoinGecko /coins/hawk-tuah/history?date=05-12-2024. LIMITATION: daily 00:00 UTC snapshots miss the intra-day peak (~30 min, 4 Dec evening) — this row is the first dated post-launch point, i.e. the token AFTER the dump. It shows what a daily-snapshot scorer would actually have seen. FDV = price x total supply from Solana RPC. Top-10 share: Bubblemaps 96% single cluster at launch, used as top-10 proxy. Liquidity/pool txns: null — no public API exposes historical pool reserves.",
         "indexed": true,
         "program": "SPL Token",
@@ -824,7 +871,14 @@
         "freezeAuthority": null,
         "metadataUpdateAuthority": "TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM",
         "pools": []
-      }
+      },
+      "timelyWarning": "no",
+      "sources": [
+        "https://www.coingecko.com/en/coins/hawk-tuah",
+        "https://solscan.io/token/4GFe6MBDorSy5bLbiUMrgETr6pZcjyfxMDm5ehSgpump",
+        "https://blog.bubblemaps.io/hawk-anatomy-of-a-celebrity-rug/",
+        "https://decrypt.co/295179/hawk-tuah-girls-meme-coin-faces-allegations-of-rug-pull-project-leads-deny-wrongdoing"
+      ]
     },
     {
       "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
@@ -848,7 +902,14 @@
         "freezeAuthority": null,
         "metadataUpdateAuthority": "GtdNPbbWHJjUWzUoGggCfAxiNJwbe1a7FwHn2mcaHC3D",
         "pools": []
-      }
+      },
+      "timelyWarning": "yes",
+      "sources": [
+        "https://www.coingecko.com/en/coins/melania-meme",
+        "https://solscan.io/token/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+        "https://blog.bubblemaps.io/melania-coin-melania-the-onchain-trail-linking-it-to-libra/",
+        "https://cointelegraph.com/news/melania-trump-memecoin-team-sold-30-million-bubblemaps"
+      ]
     },
     {
       "mint": "3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o",
@@ -944,7 +1005,12 @@
         ],
         "volume30dUsd": 199076.56,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "no",
+      "sources": [
+        "https://www.coingecko.com/en/coins/jeo-boden",
+        "https://solscan.io/token/3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o"
+      ]
     },
     {
       "mint": "7iT1GRYYhEop2nV1dyCwK2MGyLmPHq47WhPGSwiqcUg5",
@@ -1040,7 +1106,14 @@
         ],
         "volume30dUsd": 3278.01,
         "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
-      }
+      },
+      "timelyWarning": "no",
+      "sources": [
+        "https://www.coingecko.com/en/coins/analos",
+        "https://solscan.io/token/7iT1GRYYhEop2nV1dyCwK2MGyLmPHq47WhPGSwiqcUg5",
+        "https://memecoin.wiki/wiki/analos",
+        "https://coincodex.com/crypto/analos/"
+      ]
     }
   ]
 }

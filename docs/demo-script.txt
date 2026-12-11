@@ -1,0 +1,11 @@
+Meet Long Tail Agent — a due-diligence agent for Solana tokens. Paste any mint address, and in seconds you get a trust score, a risk band, and the evidence behind it. Every number comes from live CoinGecko data and on-chain checks. No login, no signup.
+
+Here is Bonk, a real token, checked live. The agent scores it 81 out of 100 — low risk. Liquidity is 1.3 million dollars, against a peer median of about 30 thousand. Turnover is healthy, the pool is active, and every check has data — zero points unknown.
+
+And look at the evidence table: every check cites its source endpoint, its raw value, and the exact time it was fetched. Nothing is a black box. When data is missing, the agent says so — and the band is computed only over the checks that had data.
+
+Now the same agent on Hawk Tuah, a dead celebrity token. 51 out of 100. High risk. Three red flags: zero 24-hour volume, dead 30-day trading, and half the supply sitting in the top ten holders. The band floor explains itself: no meaningful trading in 30 days — the token is dead, even if its pool still holds reserves.
+
+Would the score have warned in time? We backtested the exact same logic on 13 verified tokens — 8 survivors, 5 rugged or dead. It warned on all five. 12 out of 13 correct — 92 percent. And the one miss is shown, not hidden: Raydium flags high on holder concentration, because its largest holder looks like an insider cluster from public data. Honest about its limits.
+
+Long Tail Agent. Open source, free to run, one command to start. Try it on your own mint.
