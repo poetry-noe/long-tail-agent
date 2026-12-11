@@ -78,9 +78,9 @@ app.get("/api/report", async (req, res) => {
   }
 });
 
-app.get("/api/backtest", (req, res) => {
+app.get("/api/backtest", async (req, res) => {
   try {
-    const doc = mockBacktest();
+    const doc = await mockBacktest();
     res.json({ mode: config.mockMode ? "mock" : "live", ...runBacktest(doc) });
   } catch (err) {
     res.status(500).json({ error: String(err.message) });

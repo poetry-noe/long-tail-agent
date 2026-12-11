@@ -2,15 +2,35 @@
 // WITHOUT an API key. Rule: mock data is NEVER served as live data.
 // API responses in mock mode carry mode:"mock" and every UI surface shows a
 // MOCK DATA badge. In live mode a failed fetch returns an error, never fixtures.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const fixturesDir = path.join(dir, "..", "data", "fixtures");
 
+// Public repo raw URL for fixtures. Used ONLY as a fallback when the local
+// fixture file is absent (e.g. slim serverless bundles that omit the 46 KB
+// backtest.json to stay under deploy-payload limits). The data is public
+// and versioned in the repo; the local file always wins when present.
+const FIXTURES_RAW_BASE =
+  "https://raw.githubusercontent.com/poetry-noe/long-tail-agent/main/data/fixtures";
+
+const remoteCache = new Map();
+
 function load(name) {
   return JSON.parse(readFileSync(path.join(fixturesDir, name), "utf8"));
+}
+
+async function loadFixture(name) {
+  const local = path.join(fixturesDir, name);
+  if (existsSync(local)) return load(name);
+  if (remoteCache.has(name)) return remoteCache.get(name);
+  const res = await fetch(`${FIXTURES_RAW_BASE}/${name}`);
+  if (!res.ok) throw new Error(`fixture ${name} unavailable (HTTP ${res.status})`);
+  const doc = await res.json();
+  remoteCache.set(name, doc);
+  return doc;
 }
 
 export function mockEvidence(mint) {
@@ -65,6 +85,6 @@ export function mockEvidence(mint) {
   };
 }
 
-export function mockBacktest() {
-  return load("backtest.json");
+export async function mockBacktest() {
+  return loadFixture("backtest.json");
 }
