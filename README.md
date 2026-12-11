@@ -70,7 +70,7 @@ no database, no auth. (Node 20.6 is the minimum because `npm start` uses
 `node --env-file`, which does not exist on Node 18.)
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/poetry-noe/long-tail-agent.git
 cd long-tail-agent
 npm install
 cp .env.example .env
