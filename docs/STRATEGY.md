@@ -822,3 +822,49 @@ points.
   `COINGECKO_API_KEY_TYPE=pro`. 5. Deploy → wait for build → copy the
   `*.koyeb.app` URL → verify `/api/health` (mode live) and a BONK
   report on it → paste the URL into README.md.
+
+## 15. Deploy DONE — Vercel live (11 Dec 2026, ~16:20 WIB)
+
+- **Live URL:** https://long-tail-agent-poetry05.vercel.app
+  (deployment dpl_HJ1urMcdDDzKT3Ss8ro53YLdKitA, production, team poetry05,
+  project prj_2REFr4sgJdfIcHzS9H5QRALFUA45).
+- **How it deployed (no card, no dashboard login):** Vercel connector
+  (`/opt/hatch/bin/vercel`) — project created + both env vars set via
+  connector; deployment created with `create_deployment` uploading the
+  15 runtime files inline. GitHub linking was impossible: the Vercel
+  account has no GitHub Login Connection, and dashboard login failed in
+  the cloud browser with "Bad credentials"/account_not_found for both
+  Google prettyheaven47 and GitHub poetry-noe (the connector's Vercel
+  account identity is a different one — creator username
+  poetrywatee05-2035). Koyeb/HF were therefore not needed.
+- **Three deploy bugs, all fixed in this pass:**
+  1. `create_deployment` file objects need `"encoding": "base64"` —
+     without it Vercel stored the base64 text literally, so every deploy
+     failed at build-container-init with `invalid_vercel_json` even
+     though the local vercel.json was valid. (maxDuration 300→60 was a
+     wrong guess first; the real fix was the encoding field.)
+  2. `ERR_REQUIRE_ESM` at runtime: rpc-websockets pulls uuid@14
+     (ESM-only), which Vercel's Node runtime cannot require() from CJS.
+     Fixed with `"overrides": {"uuid": "^9.0.1"}` in package.json —
+     required deleting package-lock.json + node_modules and reinstalling
+     from scratch before the override took effect. Local verify after
+     the fix: health live/pro, backtest 92% (12/13), BONK 81/81 LOW.
+  3. Deployment Protection (SSO) was ON by default — the live URL
+     returned "Protected by Vercel Authentication". Switched off via
+     `update_project` (`ssoProtection: null`); verified the URL is
+     publicly reachable without a login.
+- **Backtest fixture remote fallback (commit bd3e8c4):** `src/mock.js`
+  loads `data/fixtures/backtest.json` from the public GitHub raw URL
+  when the local file is absent, so the slim deploy bundle (15 files,
+  ~104 KB payload — under the connector arg-size limit) can omit the
+  46 KB fixture. Verified: 92% (12/13) both from the local file and
+  from the remote fallback. Local file still wins when present.
+- **Live verification (outside, 11 Dec ~16:20 WIB):** `/api/health` →
+  mode live, hasCoingeckoKey true, type pro; `/` → 200; `/api/backtest`
+  → 92% (12/13); `/api/report` BONK → 81/100, LOW, 0 unknown,
+  redFlags []. Cold report ~40 s (cohort re-fetch per cold invocation;
+  maxDuration is 60 on Hobby — fits, but with little headroom).
+- **Remaining before submission:** the actual Superteam Earn submission
+  (1 of 3 December credits; needs Noe's final go-ahead). Deadline
+  15 Dec 23:59 UTC. Redeploy after any repo change with the same
+  payload script (files list in §15); env vars persist on the project.

@@ -9,27 +9,20 @@ Built for the **CoinGecko × Solana Long Tail Hackathon** (AI Agents track) on
 Superteam Earn. Solo entry. AI-assisted building is explicitly allowed by the
 hackathon rules; the entry owner is a human (Noe poetry).
 
-- **Live demo:** not deployed yet. Deploy options (all free, no card):
-  - **Koyeb (recommended — persistent server):** sign up at
-    https://app.koyeb.com with GitHub, Create App → GitHub → select
-    `poetry-noe/long-tail-agent`, Builder Dockerfile (uses the `Dockerfile`
-    in the repo root), Instance Free, Port 3000, env vars
-    `COINGECKO_API_KEY` (the Analyst key from the hackathon form) and
-    `COINGECKO_API_KEY_TYPE=pro`. URL will be `*.koyeb.app`. Free tier may
-    sleep after inactivity (wake ~3–5 s).
-  - **Vercel (serverless, needs the Vercel connector):** `api/index.js` +
-    `vercel.json` are ready; set the same two env vars in the dashboard.
-    Hobby functions now run up to 300 s (Fluid compute), so the ~40 s cold
-    report path fits — the old "10 s timeout" objection is outdated.
-  - **Hugging Face Spaces (Docker SDK, fallback):** create a Space, push
-    this repo's files, set the same env vars as Space secrets; the
-    `Dockerfile` listens on `$PORT` (HF uses 7860).
-  - **Render (NOT recommended):** the `render.yaml` Blueprint is kept in
-    the repo, but Render now demands a credit/debit card for identity
-    verification before a Blueprint can even start (temporary $1 auth),
-    so it is card-gated despite the free plan.
-  After deploy, paste the live URL here and verify `/api/health` (mode
-  live) + a BONK report. See `docs/STRATEGY.md` §13–§14.
+- **Live demo:** https://long-tail-agent-poetry05.vercel.app — deployed
+  11 Dec 2026 on Vercel Hobby (free, no card) via the Vercel connector
+  (file-upload deploy; no GitHub link — the Vercel account's GitHub
+  login is not connected and dashboard login via Google/GitHub failed
+  with "Bad credentials"/account_not_found). Verified live from outside:
+  `/api/health` → mode live, key type pro; `/` → 200; `/api/backtest`
+  → 92% (12/13); BONK report → **81/100, LOW, 0 unknown, no red
+  flags**. Env vars `COINGECKO_API_KEY` + `COINGECKO_API_KEY_TYPE=pro`
+  are set on the project (production target). Deployment protection
+  (SSO) was on by default and has been switched off so judges can open
+  it without a login. Cold report takes ~40 s (cohort cache does not
+  survive across serverless invocations). Full deploy notes:
+  `docs/STRATEGY.md` §14–§15. Render was card-gated and Koyeb/HF were
+  not needed in the end.
 - **Demo video (max 3 min):** [docs/long-tail-agent-demo.mp4](docs/long-tail-agent-demo.mp4)
   — 1:35, English narration + live screen recording. BONK **81/100, LOW
   risk, 0 points unknown**; HAWK (rugged) **51/100, HIGH risk, 3 red
