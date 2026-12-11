@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Agent — Solana Token Due Diligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Long Tail Agent</h1>
+  <p class="sub">Solana token due-diligence, powered by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> data + on-chain checks.</p>
+  <p id="mockBadge" class="mock-badge" hidden>MOCK DATA — sample fixture, not live prices</p>
+</header>
+
+<main>
+  <section class="card">
+    <form id="form">
+      <label for="mint">Solana token mint address</label>
+      <input id="mint" type="text" placeholder="Paste a Solana mint address…" autocomplete="off" spellcheck="false">
+      <button type="submit">Run due diligence</button>
+    </form>
+    <p class="hint">Example (mock mode): any valid-looking base58 mint works — the fixture is illustrative. In live mode, paste a real mint.</p>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="report" class="card" hidden>
+    <h2 id="tokenName">—</h2>
+    <p class="meta"><span id="tokenSymbol"></span> · <code id="tokenMint"></code></p>
+    <div class="verdict">
+      <div class="score"><span id="score">–</span><small>/ 100 raw trust score</small></div>
+      <div class="score score-renorm"><span id="renormScore">–</span><small>/ 100 renormalised — available checks only</small></div>
+      <div class="band" id="band">–</div>
+    </div>
+    <p id="inconclusiveNote" class="inconclusive-note" hidden></p>
+    <p id="capsNote" class="inconclusive-note" hidden></p>
+    <p id="cohortLine" class="hint" hidden></p>
+    <p id="shareRow">Shareable report: <a id="shareLink" href="#">link</a></p>
+    <h3>Red flags</h3>
+    <ul id="redFlags"></ul>
+    <h3>Evidence — every check cites its source</h3>
+    <table>
+      <thead><tr><th>Check</th><th>Status</th><th>Value</th><th>Source</th><th>Points</th></tr></thead>
+      <tbody id="checks"></tbody>
+    </table>
+    <p class="fineprint">Sources: CoinGecko API (onchain token / pools / holders / contract) and Solana JSON-RPC. Data as fetched; verify before acting.</p>
+  </section>
+
+  <section class="card">
+    <h2>Backtest — would the score have warned in time?</h2>
+    <p class="hint">Historical snapshots scored with the same logic, vs the actual outcome. Verified rows only count toward accuracy.</p>
+    <table>
+      <thead><tr><th>Token</th><th>Snapshot</th><th>Score</th><th>Band</th><th>Outcome</th><th>Call</th></tr></thead>
+      <tbody id="backtest"></tbody>
+    </table>
+    <p id="backtestSummary" class="hint"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>. Built for the CoinGecko × Solana Long Tail Hackathon (AI Agents track) on Superteam Earn.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

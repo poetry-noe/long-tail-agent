@@ -1,0 +1,1046 @@
+{
+  "_note": "VERIFIED BACKTEST — 13 rows, all verified:true. Filled 11 Dec 2026 from CoinGecko history + onchain APIs, Solana RPC, and public post-mortems (Bubblemaps, Chainlabs, Decrypt, Cointelegraph, memecoin.wiki, CoinCodex). Snapshot rules: survivors use a 2026-11-01 dated snapshot (mcap/volume from CoinGecko history; liquidity, top-10 share + labelled holder breakdown, top-pool txns and 30-day top-pool volume are current-state 11 Dec 2026, disclosed per row — no public API exposes historical pool/holder data). LIBRA/HAWK/MELANIA use dated launch/peak snapshots (first verifiable dated point; HAWK note: daily 00:00 UTC snapshots miss the 30-minute peak); their top10Share is the Bubblemaps cluster share used as a top-10 proxy, with NO current-state breakdown — mixing timeframes would break the launch-time test. BODEN/ANALOS use a current-state 11 Dec 2026 snapshot (late snapshot — profile recognition, not timely warning). JENNER was dropped: mint not resolvable (CoinGecko search returns nothing; Dexscreener search proved unreliable for mint resolution). Cohort medians are the LIVE 11 Dec 2026 values (STRATEGY.md §9), not the old hardcoded fixture values. Scoring v2 (STRATEGY.md §11): turnover split 15 -> 10 + dead-volume 5; LP/authority exclusions in the holders check; band floors (top-10 >= 0.70 -> HIGH, >= 0.85 -> EXTREME; dead volume -> HIGH).",
+  "cohort": {
+    "medianLiquiditySource": "live",
+    "medianLiquidityUsd": 28100,
+    "medianTop10Share": 0.58,
+    "medianTop10Source": "live",
+    "medianVolume24hUsd": 704,
+    "medianVolumeSource": "live",
+    "coinCount": 2500
+  },
+  "entries": [
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "name": "Bonk",
+      "symbol": "BONK",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $163.1M, rank #160.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 87,994,253,901,690.61 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 256467651,
+        "marketCapUsd": 256467806.68,
+        "liquidityUsd": 1303738.71,
+        "volume24hUsd": 16258398.1,
+        "top10Share": 0.4041,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 3568,
+              "sells": 4464
+            },
+            "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+            "label": null,
+            "percentage": 10.6207
+          },
+          {
+            "rank": 2,
+            "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "label": "Wallet 3",
+            "percentage": 9.4858
+          },
+          {
+            "rank": 3,
+            "address": "5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7",
+            "label": null,
+            "percentage": 6.0996
+          },
+          {
+            "rank": 4,
+            "address": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+            "label": null,
+            "percentage": 3.0554
+          },
+          {
+            "rank": 5,
+            "address": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+            "label": null,
+            "percentage": 2.9536
+          },
+          {
+            "rank": 6,
+            "address": "7Uc3WjHJrx39jFXLoAj4xSJZvHnwdFuaPocp4Me8YvYG",
+            "label": null,
+            "percentage": 2.2244
+          },
+          {
+            "rank": 7,
+            "address": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+            "label": null,
+            "percentage": 1.7768
+          },
+          {
+            "rank": 8,
+            "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+            "label": null,
+            "percentage": 1.485
+          },
+          {
+            "rank": 9,
+            "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+            "label": null,
+            "percentage": 1.4658
+          },
+          {
+            "rank": 10,
+            "address": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+            "label": null,
+            "percentage": 1.2432
+          }
+        ],
+        "volume30dUsd": 8943248.42,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "name": "Jupiter",
+      "symbol": "JUP",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $631.8M, rank #82.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 6,861,485,326.953 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 1771859237,
+        "marketCapUsd": 857169360.12,
+        "liquidityUsd": 3158653.02,
+        "volume24hUsd": 44094593.77,
+        "top10Share": 0.6471,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 335,
+              "sells": 443
+            },
+            "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+            "label": null,
+            "percentage": 24.776
+          },
+          {
+            "rank": 2,
+            "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+            "label": null,
+            "percentage": 24.5238
+          },
+          {
+            "rank": 3,
+            "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+            "label": null,
+            "percentage": 2.9367
+          },
+          {
+            "rank": 4,
+            "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+            "label": null,
+            "percentage": 2.5272
+          },
+          {
+            "rank": 5,
+            "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+            "label": null,
+            "percentage": 2.3303
+          },
+          {
+            "rank": 6,
+            "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+            "label": null,
+            "percentage": 1.8988
+          },
+          {
+            "rank": 7,
+            "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+            "label": null,
+            "percentage": 1.8418
+          },
+          {
+            "rank": 8,
+            "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+            "label": null,
+            "percentage": 1.5138
+          },
+          {
+            "rank": 9,
+            "address": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+            "label": null,
+            "percentage": 1.376
+          },
+          {
+            "rank": 10,
+            "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "label": null,
+            "percentage": 0.9808
+          }
+        ],
+        "volume30dUsd": 44833246.05,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "name": "dogwifhat",
+      "symbol": "WIF",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $114.6M, rank #203.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 998,836,226.374 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 175674540,
+        "marketCapUsd": 175690397.95,
+        "liquidityUsd": 2316410.68,
+        "volume24hUsd": 28881301.68,
+        "top10Share": 0.4491,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "wifq4CRwpXCK8NYtKNsQAYoDethT1aR7R1DaKCLFgAd",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 1233,
+              "sells": 1043
+            },
+            "address": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+            "label": null,
+            "percentage": 17.6092
+          },
+          {
+            "rank": 2,
+            "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "label": "Wallet 3",
+            "percentage": 10.9229
+          },
+          {
+            "rank": 3,
+            "address": "CMivUnnbDHxLq9ChV1bSuiQE5ycZf6JVvFFDePMHhHYK",
+            "label": null,
+            "percentage": 4.0047
+          },
+          {
+            "rank": 4,
+            "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+            "label": null,
+            "percentage": 2.3036
+          },
+          {
+            "rank": 5,
+            "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+            "label": null,
+            "percentage": 2.2237
+          },
+          {
+            "rank": 6,
+            "address": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
+            "label": null,
+            "percentage": 1.7427
+          },
+          {
+            "rank": 7,
+            "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "label": null,
+            "percentage": 1.7069
+          },
+          {
+            "rank": 8,
+            "address": "DCCkmmxPBS7MydoLZpNwr9NuxEdRr2UFkqr8sh9KT131",
+            "label": null,
+            "percentage": 1.5863
+          },
+          {
+            "rank": 9,
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "percentage": 1.4203
+          },
+          {
+            "rank": 10,
+            "address": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+            "label": null,
+            "percentage": 1.3938
+          }
+        ],
+        "volume30dUsd": 8891141.62,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "name": "Raydium",
+      "symbol": "RAY",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $311.7M, rank #114.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 554,997,242.625 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 912981250,
+        "marketCapUsd": 444095307.48,
+        "liquidityUsd": 6621252.38,
+        "volume24hUsd": 13167573.07,
+        "top10Share": 0.8289,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "7nJGERf1LZpjn4uTfcDZLJ6YRtvdSExAB9uK851zT6do",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 1429,
+              "sells": 1360
+            },
+            "address": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+            "label": null,
+            "percentage": 50.9304
+          },
+          {
+            "rank": 2,
+            "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+            "label": null,
+            "percentage": 16.0797
+          },
+          {
+            "rank": 3,
+            "address": "4qD717qKoj3Sm8YfHMSR7tSKjWn5An817nArA6nGdcUR",
+            "label": null,
+            "percentage": 8.1484
+          },
+          {
+            "rank": 4,
+            "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "label": "Wallet 3",
+            "percentage": 2.8829
+          },
+          {
+            "rank": 5,
+            "address": "GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ",
+            "label": null,
+            "percentage": 1.5977
+          },
+          {
+            "rank": 6,
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "percentage": 0.7893
+          },
+          {
+            "rank": 7,
+            "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "label": null,
+            "percentage": 0.784
+          },
+          {
+            "rank": 8,
+            "address": "1x1TSxjBcj4H6Qt9iWMfMrSX2DRqFEcJvAHk6P28dwU",
+            "label": null,
+            "percentage": 0.6191
+          },
+          {
+            "rank": 9,
+            "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+            "label": null,
+            "percentage": 0.5293
+          },
+          {
+            "rank": 10,
+            "address": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
+            "label": null,
+            "percentage": 0.5252
+          }
+        ],
+        "volume30dUsd": 22261301.91,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "name": "Orca",
+      "symbol": "ORCA",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $60.4M, rank #319; note: mint authority LIVE (team emissions).",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 74,999,495.28 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 114701971,
+        "marketCapUsd": 92983751.21,
+        "liquidityUsd": 1240812.8,
+        "volume24hUsd": 7845113.47,
+        "top10Share": 0.6204,
+        "mintAuthority": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "8DzsCSvbvBDYxGB4ytNF698zi6Dyo9dUBVRNjZQFHSUt",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 1140,
+              "sells": 1112
+            },
+            "address": "Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
+            "label": null,
+            "percentage": 18.9345
+          },
+          {
+            "rank": 2,
+            "address": "CSqKhyW1cpdyjheAx5HXx4ibcnYrzpL5JywEMAkZixBK",
+            "label": null,
+            "percentage": 13.9998
+          },
+          {
+            "rank": 3,
+            "address": "Fue5m7uwemAhv1uyPSC44hd6UpBgAkubxiFCvBGmc8Ah",
+            "label": null,
+            "percentage": 8.4096
+          },
+          {
+            "rank": 4,
+            "address": "5Je5sHZL5HrF8YDiwZDbpnsRSzzbeNYAjQSx4e2U5Uxd",
+            "label": null,
+            "percentage": 5.1013
+          },
+          {
+            "rank": 5,
+            "address": "DbfGbmN89NGpXoEyuNj49tn29XTAr9Tw7y29bBnsJ74v",
+            "label": null,
+            "percentage": 4.1845
+          },
+          {
+            "rank": 6,
+            "address": "6FmYt5Pfw2jUyKiLdYvA5sCjqf5rc2RZMXyqKxzFMQ9F",
+            "label": null,
+            "percentage": 2.4532
+          },
+          {
+            "rank": 7,
+            "address": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+            "label": null,
+            "percentage": 2.3531
+          },
+          {
+            "rank": 8,
+            "address": "AuVBa5BkKaxWNTn66GwE2MR7LtnYoFioWQcr1VTcej44",
+            "label": null,
+            "percentage": 2.2011
+          },
+          {
+            "rank": 9,
+            "address": "CdzS4f8yvEpDkGmU2pMzrdmxDmVkz52MP48j2yvEHSsH",
+            "label": null,
+            "percentage": 2.2011
+          },
+          {
+            "rank": 10,
+            "address": "HEzBty781Xrow7wMcxTmCVV93pYZYfHWpd4kSMBcqAQ6",
+            "label": null,
+            "percentage": 2.2011
+          }
+        ],
+        "volume30dUsd": 17250569.21,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "name": "Pyth Network",
+      "symbol": "PYTH",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $320.4M, rank #110.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 9,999,957,727.523 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 661439275,
+        "marketCapUsd": 520882910.21,
+        "liquidityUsd": 618793.43,
+        "volume24hUsd": 23159900.31,
+        "top10Share": 0.4563,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "HVx4oW785bu8QDQ8AwSVfD7H4iuH51ttakc2G5f9XTX8",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 737,
+              "sells": 1048
+            },
+            "address": "9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "5WumPYv4jDPRqWjWr3EeybLczpcohHrMPShK9WQ85qfY",
+            "label": null,
+            "percentage": 12.7219
+          },
+          {
+            "rank": 2,
+            "address": "9HwAxuuowYi3396rfUPk2dFzGvB1H87i8oC2BkEcR4QD",
+            "label": null,
+            "percentage": 5.8461
+          },
+          {
+            "rank": 3,
+            "address": "Ffz4sGA4ZM5i5s6dgP4oHNUoc5q4pEV3gTarULYcjc2Q",
+            "label": null,
+            "percentage": 5.7489
+          },
+          {
+            "rank": 4,
+            "address": "E294htaeagKoGLJmCpr4gkJF3B4uUEnTcq7kExX7WJGM",
+            "label": null,
+            "percentage": 5.1228
+          },
+          {
+            "rank": 5,
+            "address": "8m5Aj17QvyLXuS747LEWMhoQ7gWrSNXia2ZfpBK4C5za",
+            "label": null,
+            "percentage": 4.684
+          },
+          {
+            "rank": 6,
+            "address": "5cz3Jz3QnDmTsQiw5MwkfV9tq4zf2yCzWcH7tXq5BxCw",
+            "label": null,
+            "percentage": 3.4215
+          },
+          {
+            "rank": 7,
+            "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+            "label": "Wallet 3",
+            "percentage": 2.4
+          },
+          {
+            "rank": 8,
+            "address": "3Fy5oFavnWzTZ8YRBhZkyT3ioKtBSDVVxFkbSPefJHyF",
+            "label": null,
+            "percentage": 2.0998
+          },
+          {
+            "rank": 9,
+            "address": "HTyLUKeseSzwb5wk1qXPMZUgi857BUfgH36KRL98EUzn",
+            "label": null,
+            "percentage": 1.8
+          },
+          {
+            "rank": 10,
+            "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+            "label": null,
+            "percentage": 1.7898
+          }
+        ],
+        "volume30dUsd": 6176100.14,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "name": "Kamino",
+      "symbol": "KMNO",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $113.1M, rank #209.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 9,999,954,218.055 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 327384301,
+        "marketCapUsd": 192709160.61,
+        "liquidityUsd": 1680076.67,
+        "volume24hUsd": 6618559.36,
+        "top10Share": 0.5239,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "2dgenrZucMA9EkBtbwegzgwdDknNNAHKpMuNZguNx3gz",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 8121,
+              "sells": 8450
+            },
+            "address": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "GvXkGJiAnGv9wBW6XTD9ALYNFWsjJhQ4aA3NBbAEiRVU",
+            "label": null,
+            "percentage": 19.8951
+          },
+          {
+            "rank": 2,
+            "address": "Ec6MuWtpvFcVyMsp7vipKCg1CMkKrWHZpWPdnJF16G57",
+            "label": null,
+            "percentage": 5.9239
+          },
+          {
+            "rank": 3,
+            "address": "8civ8uAA4RMY8Ho6DmJzgatAqutsRDL4hkmmCXtxZ8ew",
+            "label": null,
+            "percentage": 5.6568
+          },
+          {
+            "rank": 4,
+            "address": "4x3uU27N1cfmBx8JerY13ZzdNxgmgQdiZUSFZQHbhe1B",
+            "label": null,
+            "percentage": 4
+          },
+          {
+            "rank": 5,
+            "address": "4uD7K6KCFfAWoeJVeDKk2V5fuRd8X4Y926cAqeoAhD8N",
+            "label": null,
+            "percentage": 3.67
+          },
+          {
+            "rank": 6,
+            "address": "6EyjmmTYdAEyoLN1eTynuGvQPRq8mR4HKrW9uBqWqi7N",
+            "label": null,
+            "percentage": 3.3333
+          },
+          {
+            "rank": 7,
+            "address": "G2VtFJ9P5P7qjz5bcfwVQw6DGJ2sYBUTXf7npQy5PZ2R",
+            "label": null,
+            "percentage": 3.2839
+          },
+          {
+            "rank": 8,
+            "address": "Ad29ikw7DwEEbFTW6LEDVNC3cxGrNdsY4r276FAeT1Dt",
+            "label": null,
+            "percentage": 2.5525
+          },
+          {
+            "rank": 9,
+            "address": "6AapP9rsXMsNTJEMbKUatmzLeYwkZSJWd84c6PLBJNvK",
+            "label": null,
+            "percentage": 2.4
+          },
+          {
+            "rank": 10,
+            "address": "G9bARD4KGGgt7dJRWQf9PTz69ndQJKkEJdg3c6NXGmTD",
+            "label": null,
+            "percentage": 1.6752
+          }
+        ],
+        "volume30dUsd": 78463183.56,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "name": "Drift",
+      "symbol": "DRIFT",
+      "verified": true,
+      "outcome": "survived",
+      "outcomeDate": "2026-12-11",
+      "outcomeSource": "CoinGecko live data 11 Dec 2026: still trading, mcap $5.17M, rank #1411.",
+      "snapshot": {
+        "snapshotDate": "2026-11-01",
+        "source": "Price/mcap/24h volume: CoinGecko /coins/{id}/history?date=01-11-2026. FDV = price x total supply from Solana RPC getAccountInfo (supply 999,997,828.407 tokens, verified 11 Dec 2026). Liquidity, top-10 share and top-pool txns: CoinGecko onchain API as of 11 Dec 2026 — no public API exposes historical pool/holder data, so these three fields are current-state, disclosed here. Mint/freeze authority, program and metadata update authority: Solana RPC 11 Dec 2026. Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 12955584,
+        "marketCapUsd": 9628790.9,
+        "liquidityUsd": 116905.93,
+        "volume24hUsd": 1683939.95,
+        "top10Share": 0.5485,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "2xN6e9Z7qT6KPAWSMNKt2WPDbeCcSDADdXqUXsh3UVfK",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 149,
+              "sells": 115
+            },
+            "address": "9kx6CHCKtGqDYMq4KPhpxFCZorgJZDFXT9a5iJx9S1Ab"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "9Wiiyvy8zzbZmJwxevi5CHZKs2VSZW7fvJJjrixviLA6",
+            "label": null,
+            "percentage": 21.6946
+          },
+          {
+            "rank": 2,
+            "address": "5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2",
+            "label": null,
+            "percentage": 10.7701
+          },
+          {
+            "rank": 3,
+            "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+            "label": null,
+            "percentage": 3.7131
+          },
+          {
+            "rank": 4,
+            "address": "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL",
+            "label": null,
+            "percentage": 3.266
+          },
+          {
+            "rank": 5,
+            "address": "2UL8hbNaoErAYNePqgQYPP9yDCDRZGWbzKW4krLqkhNL",
+            "label": null,
+            "percentage": 2.74
+          },
+          {
+            "rank": 6,
+            "address": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+            "label": null,
+            "percentage": 2.679
+          },
+          {
+            "rank": 7,
+            "address": "5wHTJGeiVDpGDCFxkmGGxY2PG5WEVoNzKX8MzNBesKsd",
+            "label": null,
+            "percentage": 2.6449
+          },
+          {
+            "rank": 8,
+            "address": "HPjkU5hUR1diprB6Uihqxtr5hkRaJXFEetGjkVyEmoUR",
+            "label": null,
+            "percentage": 2.5695
+          },
+          {
+            "rank": 9,
+            "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+            "label": null,
+            "percentage": 2.5477
+          },
+          {
+            "rank": 10,
+            "address": "DemTRm4sQbLxMywg9XST9TMYRmXfwNH6CCfiU4xb47kR",
+            "label": null,
+            "percentage": 2.2258
+          }
+        ],
+        "volume30dUsd": 266136.96,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+      "name": "LIBRA",
+      "symbol": "LIBRA",
+      "verified": true,
+      "outcome": "rugged",
+      "outcomeDate": "2025-02-15",
+      "outcomeSource": "Bubblemaps: 82% of supply in one wallet cluster, $87M pulled from pools within an hour of launch (https://blog.bubblemaps.io/the-libra-playbook-how-one-cluster-drained-87-million-in-a-single-hour/); Chainlabs re-verification: mint/freeze authority revoked, peak ~$4.5B, -94% in ~11h (https://chainlabs.ai/insights/libra-re-verified)",
+      "snapshot": {
+        "snapshotDate": "2025-02-15",
+        "source": "Price/volume: CoinGecko /coins/libra-5/history?date=15-02-2025 (24h volume $1.79B covers launch-day frenzy). Market cap: CoinGecko history returns 0 (circulating supply unknown) — mcap set = FDV (price x 1B supply), matching how press reported the ~$4.5B peak as market cap. Top-10 share: Bubblemaps 82% single-wallet cluster at launch, used as top-10 proxy (cluster's largest wallets dominate the top-10). Liquidity/pool txns: null — no public API exposes historical pool reserves; on-chain single-sided Meteora pools held only $LIBRA. Metadata update authority is the LIBRA creator wallet DEfcyK (Bubblemaps), cross-checked via Solana RPC 11 Dec 2026.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 234309070,
+        "marketCapUsd": 234309070,
+        "liquidityUsd": null,
+        "volume24hUsd": 1792237404.07,
+        "top10Share": 0.82,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "DefcyKc4yAjRsCLZjdxWuSUzVohXtLna9g22y3pBCm2z",
+        "pools": []
+      }
+    },
+    {
+      "mint": "4GFe6MBDorSy5bLbiUMrgETr6pZcjyfxMDm5ehSgpump",
+      "name": "Hawk Tuah",
+      "symbol": "HAWK",
+      "verified": true,
+      "outcome": "rugged",
+      "outcomeDate": "2024-12-04",
+      "outcomeSource": "Bubblemaps: 96% of supply in one cluster at launch; deployer minted 100%, 3% to Meteora LP, 97% routed via 10 wallets to 285 presale investors; peak ~$490M mcap, crashed 90-93% in ~30 min (https://blog.bubblemaps.io/hawk-anatomy-of-a-celebrity-rug/); Decrypt (https://decrypt.co/295179/hawk-tuah-girls-meme-coin-faces-allegations-of-rug-pull-project-leads-deny-wrongdoing); class-action filed 19 Dec 2024 (EDNY)",
+      "snapshot": {
+        "snapshotDate": "2025-12-05",
+        "source": "Price/mcap/volume: CoinGecko /coins/hawk-tuah/history?date=05-12-2024. LIMITATION: daily 00:00 UTC snapshots miss the intra-day peak (~30 min, 4 Dec evening) — this row is the first dated post-launch point, i.e. the token AFTER the dump. It shows what a daily-snapshot scorer would actually have seen. FDV = price x total supply from Solana RPC. Top-10 share: Bubblemaps 96% single cluster at launch, used as top-10 proxy. Liquidity/pool txns: null — no public API exposes historical pool reserves.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 1730149,
+        "marketCapUsd": 1671092.08,
+        "liquidityUsd": null,
+        "volume24hUsd": 1612031.63,
+        "top10Share": 0.96,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM",
+        "pools": []
+      }
+    },
+    {
+      "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+      "name": "Melania Meme",
+      "symbol": "MELANIA",
+      "verified": true,
+      "outcome": "rugged",
+      "outcomeDate": "2025-01-21",
+      "outcomeSource": "Bubblemaps: 82% of supply in a single wallet cluster at launch; presale wallet (10% of supply) sold most of its allocation almost immediately; team wallets ~92% of supply; $30M sold from community funds (Apr 2025) (https://blog.bubblemaps.io/melania-coin-melania-the-onchain-trail-linking-it-to-libra/); Cointelegraph (https://cointelegraph.com/news/melania-trump-memecoin-team-sold-30-million-bubblemaps); price fell >96% from $13+ high",
+      "snapshot": {
+        "snapshotDate": "2025-01-21",
+        "source": "Price/mcap/volume: CoinGecko /coins/melania-meme/history?date=21-01-2025. FDV = price x 1B supply ($3.79B) vs mcap $570.8M (15% circulating at launch) — FDV/mcap 6.65x, the only rug row where the FDV check warns. Top-10 share: Bubblemaps 82% single cluster, used as top-10 proxy. Liquidity/pool txns: null — no public API exposes historical pool reserves. Metadata update authority is the MELANIA creator wallet GtdNPb (Bubblemaps), cross-checked via Solana RPC 11 Dec 2026.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 3794764454,
+        "marketCapUsd": 570805268.54,
+        "liquidityUsd": null,
+        "volume24hUsd": 7458575937.79,
+        "top10Share": 0.82,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "GtdNPbbWHJjUWzUoGggCfAxiNJwbe1a7FwHn2mcaHC3D",
+        "pools": []
+      }
+    },
+    {
+      "mint": "3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o",
+      "name": "jeo boden",
+      "symbol": "BODEN",
+      "verified": true,
+      "outcome": "dead",
+      "outcomeDate": "2024-12-01",
+      "outcomeSource": "CoinGecko history: mcap $238.6M (1 Apr 2024) -> $32.9M (1 Jul 2024, after Biden's debate/dropout) -> $2.55M (1 Dec 2024) -> $0.67M (11 Dec 2026); political memecoin with no team/project behind it, died with the election cycle",
+      "snapshot": {
+        "snapshotDate": "2026-12-11",
+        "source": "LATE SNAPSHOT (current state, 11 Dec 2026) — tests whether the model recognises a dead token's profile, NOT a timely warning. All fields from CoinGecko onchain API 11 Dec 2026 (fdv $671,753; liquidity $223,462; top-10 55.78%; top pool 43 buys/28 sells). FDV = $671,753 (CoinGecko onchain, not price x supply — price field n/a for a current snapshot). Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 671753,
+        "marketCapUsd": 672028.53,
+        "liquidityUsd": 223462.13,
+        "volume24hUsd": 4410.51,
+        "top10Share": 0.5578,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "5pAFrZL47kKDt3FnAe5kGDGA8pBCNHVaECyWF4w9VZBw",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 43,
+              "sells": 28
+            },
+            "address": "6UYbX1x8YUcFj8YstPYiZByG7uQzAq2s46ZWphUMkjg5"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "percentage": 15.5164
+          },
+          {
+            "rank": 2,
+            "address": "E2RvJg2myWpKcbkhBuF81gfhYr6KvmNcDbSmr5qnatYy",
+            "label": null,
+            "percentage": 12.319
+          },
+          {
+            "rank": 3,
+            "address": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
+            "label": null,
+            "percentage": 11.1644
+          },
+          {
+            "rank": 4,
+            "address": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+            "label": null,
+            "percentage": 5.1974
+          },
+          {
+            "rank": 5,
+            "address": "QtDBCqPVufzWu19SPcMZ8SRSovD9KMqixbE9zchhoTS",
+            "label": null,
+            "percentage": 3.8502
+          },
+          {
+            "rank": 6,
+            "address": "HtZ1PZVsVv5F89uo8axS4SUa6q7K55BVqJTf8EAXkHn7",
+            "label": null,
+            "percentage": 1.915
+          },
+          {
+            "rank": 7,
+            "address": "AXSRitS4vwFAxEs6yh9gFDAxda8qRfecFzYVnpcXzdSo",
+            "label": null,
+            "percentage": 1.8466
+          },
+          {
+            "rank": 8,
+            "address": "Gz9b7DusYTS5NKMAQyvaPt6z4iL1YLvVJPng7xQiUDiZ",
+            "label": null,
+            "percentage": 1.6914
+          },
+          {
+            "rank": 9,
+            "address": "9A9dUreQvTNoqNrqQC2DN1onfZWBtCBsTiuA6oGXZwc6",
+            "label": null,
+            "percentage": 1.4344
+          },
+          {
+            "rank": 10,
+            "address": "C1UkajU2cEwNDPK79zkRDMUB9DdqrUKHmAg7R1mG3hj7",
+            "label": null,
+            "percentage": 0.846
+          }
+        ],
+        "volume30dUsd": 199076.56,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    },
+    {
+      "mint": "7iT1GRYYhEop2nV1dyCwK2MGyLmPHq47WhPGSwiqcUg5",
+      "name": "analoS",
+      "symbol": "ANALOS",
+      "verified": true,
+      "outcome": "dead",
+      "outcomeDate": "2024-03-01",
+      "outcomeSource": "memecoin.wiki: peak mcap ~$150-215M implied (ATH ~$0.0021, 25 Dec 2023), then 'long, essentially uninterrupted decline... by mid-2026 market cap in the hundreds of thousands at most, more than 99.9% below the peak' (https://memecoin.wiki/wiki/analos); CoinCodex ATH $0.002028 on 25 Dec 2023 (https://coincodex.com/crypto/analos/); CoinMarketCap: -92% from December ATH within a month",
+      "snapshot": {
+        "snapshotDate": "2026-12-11",
+        "source": "LATE SNAPSHOT (current state, 11 Dec 2026) — tests whether the model recognises a dead token's profile, NOT a timely warning. All fields from CoinGecko onchain API 11 Dec 2026 (fdv $43,506; liquidity $49,633; top-10 56.82%; top pool 29 buys/16 sells). FDV = $43,506 (CoinGecko onchain). Top-10 holder breakdown (labelled) and 30-day top-pool volume: CoinGecko onchain API as of 11 Dec 2026 — current-state, same disclosure as liquidity/top-10/pool txns above.",
+        "indexed": true,
+        "program": "SPL Token",
+        "fdvUsd": 43506,
+        "marketCapUsd": 43346.47,
+        "liquidityUsd": 49633.3,
+        "volume24hUsd": 1458.37,
+        "top10Share": 0.5682,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "metadataUpdateAuthority": "BFK7t3jAKZSYW8hiU8jvMsQ7YpfVej65GHjPeysrcYhn",
+        "pools": [
+          {
+            "txns24h": {
+              "buys": 29,
+              "sells": 16
+            },
+            "address": "69grLw4PcSypZnn3xpsozCJFT8vs8WA5817VUVnzNGTh"
+          }
+        ],
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "percentage": 36.9003
+          },
+          {
+            "rank": 2,
+            "address": "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ",
+            "label": "1",
+            "percentage": 8.082
+          },
+          {
+            "rank": 3,
+            "address": "HbGaX6qcBK3mynKnPANBw6A1zbMQSnPWgmGfx31CCTDS",
+            "label": null,
+            "percentage": 2.1072
+          },
+          {
+            "rank": 4,
+            "address": "JDnXXhamqsGGUmruB2Y5Vhq1FU7UzYJe84F491tHDCJ4",
+            "label": null,
+            "percentage": 1.9425
+          },
+          {
+            "rank": 5,
+            "address": "AgnaNYcNXDL5Kzjptxb4tLF4NRs1GunRh2SdVCdLST3T",
+            "label": null,
+            "percentage": 1.8274
+          },
+          {
+            "rank": 6,
+            "address": "A77HErqtfN1hLLpvZ9pCtu66FEtM8BveoaKbbMoZ4RiR",
+            "label": null,
+            "percentage": 1.5006
+          },
+          {
+            "rank": 7,
+            "address": "CdqaKSBCHwEKTTP2Wgt2gqn9vB1n5TGXueXUumaQwf2s",
+            "label": null,
+            "percentage": 1.2531
+          },
+          {
+            "rank": 8,
+            "address": "HU97XiGib9zALaU7yH9PSUH3Uem7h23wKg7zjLKdLVG6",
+            "label": null,
+            "percentage": 1.1848
+          },
+          {
+            "rank": 9,
+            "address": "DmHJkEJJ2HRgZbP1wmAkrsVemb7xWoYzSdDvT7peJsLv",
+            "label": null,
+            "percentage": 1.0236
+          },
+          {
+            "rank": 10,
+            "address": "Fw79m11BS1Rfe6yGVN555FY9CaMGpH1B1Z4WKkqEjzL9",
+            "label": null,
+            "percentage": 1.0009
+          }
+        ],
+        "volume30dUsd": 3278.01,
+        "volume30dSource": "CoinGecko /onchain/.../pools/{top pool}/ohlcv/day?limit=30, 11 Dec 2026 (current-state)"
+      }
+    }
+  ]
+}

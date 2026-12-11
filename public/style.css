@@ -1,0 +1,26 @@
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 0 auto; padding: 1rem; color: #1a1a1a; background: #fafafa; }
+header h1 { margin-bottom: 0.2rem; }
+.sub { color: #555; margin-top: 0; }
+.mock-badge { display: inline-block; background: #f59e0b; color: #111; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 4px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+input[type=text] { width: 100%; box-sizing: border-box; padding: 0.6rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 4px; }
+button { margin-top: 0.6rem; padding: 0.6rem 1.2rem; font-size: 1rem; background: #111; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.hint { color: #666; font-size: 0.9rem; }
+.error { color: #b91c1c; font-weight: 600; }
+.verdict { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+.score { font-size: 2.4rem; font-weight: 800; }
+.score small { font-size: 1rem; font-weight: 400; }
+.band { font-weight: 800; padding: 0.4rem 0.8rem; border-radius: 4px; background: #e5e7eb; }
+.band-low { background: #dcfce7; }
+.band-medium { background: #fef9c3; }
+.band-high { background: #fed7aa; }
+.band-extreme { background: #fecaca; }
+.band-inconclusive { background: #e0e7ff; }
+.score-renorm { font-size: 1.6rem; }
+.inconclusive-note { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 4px; padding: 0.6rem 0.8rem; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #eee; vertical-align: top; }
+.fineprint { color: #777; font-size: 0.85rem; }
+code { background: #f0f0f0; padding: 0.1rem 0.3rem; border-radius: 3px; }
+footer { color: #777; font-size: 0.85rem; margin-top: 2rem; }
